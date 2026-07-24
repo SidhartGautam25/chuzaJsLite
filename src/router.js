@@ -1,3 +1,5 @@
+import match from "./utils/match.js";
+
 class Route {
     constructor(method, path, handler) {
         this.method = method;
@@ -6,11 +8,11 @@ class Route {
     }
 
     match(method, path) {
-        // match the req method and path with the route method and path
-        // if matches return true
-        // else return false
-
-        return this.method === method && this.path === path;
+        const result = match(method, path, this.method, this.path);
+        if (result.matched) {
+            return { params: result.params }
+        }
+        return null;
     }
 }
 
@@ -22,14 +24,15 @@ export class Router {
     }
 
     addRoute(method, path, handler) {
-        this.routes.push({ method, path, handler });
-
+        const route = new Route(method, path, handler);
+        this.routes.push(route);
     }
 
     findRoute(method, path) {
         for (const route of this.routes) {
-            if (route.match(method, path)) {
-                return route;
+            const result = route.match(method, path);
+            if (result) {
+                return { handler: route.handler, params: result.params };
             }
         }
         return null;
