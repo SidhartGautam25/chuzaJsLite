@@ -1,8 +1,17 @@
+import { decorateRequest } from "./request.js";
+
 export class RequestHandler {
     constructor(app) {
         this.app = app;
     }
-    handle(req, res) {
+    async handle(req, res) {
+        try {
+            await decorateRequest(req);
+        } catch (err) {
+            res.statusCode = 400;
+            res.end("Bad Request: Invalid Request Body");
+            return;
+        }
         const route = this.app.router.findRoute(req.method, req.url);
         if (!route) {
             res.statusCode = 404;
