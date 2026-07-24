@@ -7,6 +7,7 @@ export class Application {
         this.server = null;
         this.handler = new RequestHandler(this);
         this.router = new Router();
+        this.middlewares = [];
     }
 
     get(path, handler) {
@@ -15,6 +16,10 @@ export class Application {
 
     post(path, handler) {
         this.router.addRoute("POST", path, handler);
+    }
+
+    addMiddleware(fn) {
+        this.middlewares.push(fn);
     }
 
     listen(port, callback) {
