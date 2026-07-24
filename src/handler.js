@@ -10,6 +10,9 @@ export class RequestHandler {
             return;
         }
         req.params = route.params;
+        for (const middleware of this.app.middlewares) {
+            middleware(req, res);
+        }
         route.handler(req, res);
 
     }
