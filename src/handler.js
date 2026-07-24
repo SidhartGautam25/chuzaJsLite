@@ -1,6 +1,15 @@
 export class RequestHandler {
+    constructor(app) {
+        this.app = app;
+    }
     handle(req, res) {
-        res.end("handler is now separated from application");
+        const route = this.app.router.findRoute(req.method, req.url);
+        if (!route) {
+            res.statusCode = 404;
+            res.end("Not Found");
+            return;
+        }
+        route.handler(req, res);
 
     }
 }   

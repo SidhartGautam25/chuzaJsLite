@@ -1,10 +1,16 @@
 import http from "http"
 import { RequestHandler } from "./handler.js";
+import { Router } from "./router.js";
 
 export class Application {
     constructor() {
         this.server = null;
-        this.handler = new RequestHandler();
+        this.handler = new RequestHandler(this);
+        this.router = new Router();
+    }
+
+    get(path, handler) {
+        this.router.addRoute("GET", path, handler);
     }
 
     listen(port, callback) {
