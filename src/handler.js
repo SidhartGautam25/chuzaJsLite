@@ -10,10 +10,19 @@ export class RequestHandler {
             return;
         }
         req.params = route.params;
-        for (const middleware of this.app.middlewares) {
-            middleware(req, res);
+        const stack = [...this.app.middlewares, (req, res) => route.handler(req, res)];
+
+        const next = (index) => {
+            if (index === stack.length) {
+                res.end("Not Found");
+                return;
+            }
+            const layer = stack[index];
+            layer(req, res, () => next(index + 1));
+
         }
-        route.handler(req, res);
+
+        next(0);
 
     }
 }   

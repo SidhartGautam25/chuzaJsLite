@@ -1,4 +1,3 @@
-import match from "./utils/match.js";
 
 class Route {
     constructor(method, path, handler) {
