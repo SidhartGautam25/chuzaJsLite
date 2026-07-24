@@ -9,6 +9,7 @@ export class RequestHandler {
             res.end("Not Found");
             return;
         }
+        req.params = route.params;
         route.handler(req, res);
 
     }

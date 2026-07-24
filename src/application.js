@@ -13,6 +13,10 @@ export class Application {
         this.router.addRoute("GET", path, handler);
     }
 
+    post(path, handler) {
+        this.router.addRoute("POST", path, handler);
+    }
+
     listen(port, callback) {
         if (!this.server) {
             this.server = http.createServer((req, res) => {
