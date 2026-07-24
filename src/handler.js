@@ -18,10 +18,15 @@ export class RequestHandler {
                 return;
             }
             const layer = stack[index];
-            layer(req, res, () => next(index + 1));
-
+            try {
+                layer(req, res, () => {
+                    next(index + 1);
+                });
+            } catch (err) {
+                res.statusCode = 500;
+                res.end("Internal Server Error");
+            }
         }
-
         next(0);
 
     }
